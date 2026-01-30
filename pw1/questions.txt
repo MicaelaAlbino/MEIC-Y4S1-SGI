@@ -1,0 +1,28 @@
+    Did you observe any differences when changing the order of the lines manipulating the transformations?
+No there were no differences.  In three.js  the order of the transformations doesn’t matter  it’s always applied in the same order.
+
+    What were the differences between setting the rotation property and calling the rotateX() function?
+Setting the rotation property multiple times does not result in multiple rotations, it only sets the value multiple times and executes the rotation once.
+calling rotateX() multiple times results in multiple rotations, each call to the function is a rotation.
+
+    Did it behave as it would in WebGL/WebCGF?
+No, in WebGL each transformation had to be done with a push and pop in the matrix, here that is handled automatically.
+
+    How does the shininess affect the material components (ambient, diffuse, specular)?
+Shininess affects the specular light, as in, the plane seems more glossy with a higher shininess, but it does not affect difuse or ambient light
+
+    What were the visual differences between changing the point or the ambient light to red?
+When changing the color of the PointLight the table and the plane were affected by the light changes. On the table, only the table top changed color, as the legs of the table were not exposed to the light source. When changing the ambient light color only the table was affected, and the table legs show significantly more difference than the table top, as the table top red lighting is eased by the directed white light
+The objects on the table were not affected, as they are made of MeshBasicMaterial, they dont have light properties, as such they are not affected by ambient or directed light changes.
+
+    What changed visually in the scene when the light source was moved? How is that change connected to the local illumination model?
+When the light sourced was moved under the plane, the floor turned dark and the whole table became red. This happens because now there is only ambient light affecting the scene, thus the table top is not affected by directed white light, there in no attenuation of the red color.
+
+    Were there any unexpected behaviors with any of the requested changes?
+No, there were no unexpected behaviours.
+
+    Did the light helper behave as expected?
+Yes, the helper behaved as expected, besides being visible on screen while the light was off.
+
+    Were you able to see changes in real time of the wrap mode? What was necessary for those changes to happen?
+Yes. After adding the GUI control, changing the wrap mode between ClampToEdge and Repeat was immediately visible in the scene. The wall/window texture updated on the geometry without the need to reload the scene. It was necessary to update the texture’s wrapS and wrapT properties when the GUI value changed and call texture.needsUpdate = true so that Three.js recompiled the texture with the new wrapping mode.
